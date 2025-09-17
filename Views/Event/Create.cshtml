@@ -1,0 +1,48 @@
+@model StudyTracker.Web.Models.Event
+
+@{
+    ViewData["Title"] = "Нова подія";
+}
+
+<div class="container my-5" style="max-width:600px;">
+    <h2 class="mb-4" style="color:#044D29;font-family:'Inter';font-weight:700;">Додати подію</h2>
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label>Назва події</label>
+            <input type="text" asp-for="Title" class="form-control" style="border-radius:10px;border:1px solid #c5f6c7;" required />
+        </div>
+        <div class="mb-3">
+            <label>Предмет / курс</label>
+            <input type="text" asp-for="Subject" class="form-control" style="border-radius:10px;border:1px solid #c5f6c7;" required />
+        </div>
+        <div class="mb-3">
+            <label>Тип</label>
+            <select asp-for="Type" class="form-select" style="border-radius:10px;border:1px solid #c5f6c7;">
+                <option>Екзамен</option>
+                <option>Іспит</option>
+                <option>Практична робота</option>
+                <option>Контрольна робота</option>
+                <option>Реферат</option>
+                <option>Проект</option>
+                <option>Дедлайн</option>
+                <option>Залік</option>
+                <option>Інше</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Дата</label>
+            <input type="date" asp-for="EventDate" class="form-control" style="border-radius:10px;border:1px solid #c5f6c7;" required />
+        </div>
+        <div class="mb-3">
+            <label>Примітка</label>
+            <textarea asp-for="Note" class="form-control" rows="3" style="border-radius:10px;border:1px solid #c5f6c7;"></textarea>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" asp-for="IsDone" class="form-check-input" id="isDoneCheck" />
+            <label class="form-check-label" for="isDoneCheck">Виконано</label>
+        </div>
+        <button type="submit" class="btn btn-success"
+                style="background-color:#98e79d;border-color:#98e79d;color:#044D29;border-radius:10px;">Зберегти</button>
+        <a asp-action="Index" class="btn btn-link" style="color:#044D29;">Назад</a>
+    </form>
+</div>

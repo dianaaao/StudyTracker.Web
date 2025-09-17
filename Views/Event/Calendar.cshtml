@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Календар";
+}
+
+<!-- Підключення CSS бібліотеки FullCalendar -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet" />
+
+<div class="container my-5" style="max-width: 90%;">
+    <h2 class="text-center mb-4"
+        style="font-family: 'Inter', sans-serif; font-weight: 700; color: #044D29;">
+        Календар подій
+    </h2>
+
+    <!-- Блок для календаря -->
+    <div id="calendar"></div>
+</div>
+
+
+@section Scripts {
+    <!-- Підключення JS бібліотеки FullCalendar і залежностей -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    @* <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> *@
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales-all.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+            if (!calendarEl) {
+                console.error('Не знайдено #calendar');
+                return;
+            }
+
+            // Ініціалізуємо календар
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                locale: 'uk',
+                firstDay: 1,           // понеділок
+                height: 'auto',
+                eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+
+                events: '@Url.Action("GetEvents", "Event")', // маршрут, який повертає події у форматі JSON
+                
+                // Додаємо обробник кліку по події
+                eventClick: function(info) {
+                    // якщо у події є url, переходимо за ним
+                    if (info.event.url) {
+                        window.location.href = info.event.url;
+                        info.jsEvent.preventDefault(); // щоб FullCalendar не відкривав посилання сам
+                    }
+                },
+
+                // Tooltip при наведенні
+                eventDidMount: function (info) {
+                    var ep = info.event.extendedProps || {};
+                    var lines = [
+                        'Тип: ' + (ep.type || '-'),
+                        'Предмет: ' + (ep.subject || '-'),
+                        ep.note ? ('Примітка: ' + ep.note) : ''
+                    ].filter(Boolean);
+                    info.el.setAttribute('title', lines.join('\n')); // простий native tooltip
+                },
+
+                dateClick: function(info) {
+                    // Перейти на форму створення з попередньо виставленою датою:
+                    window.location.href = '@Url.Action("Create","Event")' + '?date=' + info.dateStr;
+                }
+            });
+
+            calendar.render();
+        });
+    </script>
+}

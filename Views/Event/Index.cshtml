@@ -1,0 +1,149 @@
+@model List<StudyTracker.Web.Models.Event>
+
+@{
+    ViewData["Title"] = "Список подій";
+    var total = Model.Count;
+    var doneCount = Model.Count(e => e.IsDone);
+    var upcoming = Model.FirstOrDefault(e => !e.IsDone);
+}
+
+
+<div class="container my-5">
+    <h2 class="mb-4" style="color:#044D29;font-family:'Inter';font-weight:700;">Мої події</h2>
+
+    <div class="text-end mb-3">
+        <a asp-action="Create" class="btn btn-success"
+           style="background-color:#98e79d;border-color:#98e79d;color:#044D29;border-radius:10px;">
+            + Додати подію
+        </a>
+    </div>
+
+    <!-- Форма фільтрації -->
+    <form method="get" class="row mb-4">
+        <div class="col-md-4">
+            <select name="type" class="form-select">
+                <option value="">Усі типи</option>
+                <option value="Екзамен">Екзамен</option>
+                <option value="Іспит">Іспит</option>
+                <option value="Практична робота">Практична робота</option>
+                <option value="Контрольна робота">Контрольна робота</option>
+                <option value="Реферат">Реферат</option>
+                <option value="Проект">Проект</option>
+                <option value="Дедлайн">Дедлайн</option>
+                <option value="Залік">Залік</option>
+                <option value="Інше">Інше</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <select name="done" class="form-select">
+                <option value="">Статус</option>
+                <option value="true">Виконано</option>
+                <option value="false">Не виконано</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="date" name="date" class="form-control" />
+        </div>
+        <div class="col-md-12 mt-2">
+            <button type="submit" class="btn btn-primary">Фільтр</button>
+        </div>
+
+        <!-- інші фільтри -->
+        <div class="col-md-4">
+            <input type="text"
+                name="search"
+                value="@Context.Request.Query["search"]"
+                class="form-control"
+                placeholder="Пошук за назвою або предметом" />
+        </div>
+        <div class="col-md-12 mt-2">
+            <button type="submit" class="btn btn-primary">Фільтр</button>
+        </div>
+    </form>
+
+    <!-- Блок статистики -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center p-3" style="background:#c5f6c7;border-radius:20px;">
+                <h5>Всього подій</h5>
+                <h3>@total</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-3" style="background:#c5f6c7;border-radius:20px;">
+                <h5>Виконано</h5>
+                <h3>@doneCount</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-3" style="background:#c5f6c7;border-radius:20px;">
+                <h5>Найближча подія</h5>
+                <h3>@(upcoming != null ? upcoming.EventDate.ToString("dd.MM") : "-")</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0" style="background-color:#f5fffa;border-radius:20px;">
+        <div class="card-body p-4">
+            <table class="table table-bordered text-center m-0" style="border-radius:10px;overflow:hidden;">
+                <thead style="background-color:#c5f6c7;">
+                    <tr>
+                        <th style="color:#044D29;">Дата</th>
+                        <th>Назва</th>
+                        <th>Тип</th>
+                        <th>Статус</th>
+                        <th></th>   <!-- стовпець для кнопки редагування -->
+                        <th></th>   <!-- стовпець для кнопки видалення -->
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ev in Model)
+                    {
+                        <tr>
+                            <td>@ev.EventDate.ToString("dd.MM.yyyy")</td>
+                            <td>@ev.Title</td>
+                            <td>@ev.Type</td>
+
+                            <!-- Перемикання виконано/невиконано -->
+                            <td>
+                                <form asp-action="ToggleStatus" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@ev.Id" />
+                                    <button type="submit"
+                                            style="border:none;background:none;color:@(ev.IsDone ? "#168aad" : "#d9534f");">
+                                        @(ev.IsDone ? "✔" : "✘")
+                                    </button>
+                                </form>
+                            </td>
+
+                            <!-- Кнопка редагування -->
+                            @* <td>
+                                <a asp-action="Edit" asp-route-id="@ev.Id"
+                                class="btn btn-warning btn-sm" style="border-radius:10px;">✏️</a>
+                            </td> *@
+
+                            <!-- Кнопка видалення -->
+                            <td>
+                                <form asp-action="Delete" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@ev.Id" />
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm" style="border-radius:10px;">🗑️</button>
+                                </form>
+                            </td>
+
+                            <td>
+                                <a asp-action="Details"
+                                asp-route-id="@ev.Id"
+                                class="btn btn-info btn-sm"
+                                style="border-radius:10px;">
+                                    🔍
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

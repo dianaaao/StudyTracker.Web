@@ -1,0 +1,38 @@
+@model StudyTracker.Web.Models.Event
+
+@{
+    ViewData["Title"] = "Деталі події";
+}
+
+<div class="container my-5">
+    <h2 class="mb-4"
+        style="color:#044D29;font-family:'Inter';font-weight:700;">
+        Деталі події
+    </h2>
+
+    <div class="card shadow-sm border-0"
+         style="background-color:#f5fffa;border-radius:20px;">
+        <div class="card-body p-4">
+            <p><strong>Назва:</strong> @Model.Title</p>
+            <p><strong>Предмет/курс:</strong> @Model.Subject</p>
+            <p><strong>Тип:</strong> @Model.Type</p>
+            <p><strong>Дата:</strong> @Model.EventDate.ToString("dd.MM.yyyy")</p>
+            <p><strong>Примітка:</strong> @Model.Note</p>
+            <p><strong>Статус:</strong> @(Model.IsDone ? "Виконано" : "Не виконано")</p>
+
+            <!-- Кнопка швидкого перемикання статусу -->
+            <form asp-action="ToggleStatus" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit"
+                        class="btn btn-warning"
+                        style="border-radius:10px;">
+                    Змінити статус
+                </button>
+            </form>
+
+            <a asp-action="Index"
+               class="btn btn-link"
+               style="color:#044D29;">Назад</a>
+        </div>
+    </div>
+</div>

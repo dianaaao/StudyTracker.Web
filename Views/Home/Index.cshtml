@@ -1,0 +1,315 @@
+﻿@* @{
+    ViewData["Title"] = "Головна";
+    var username = ViewBag.Username as string;
+}
+
+<div class="text-center">
+    <h1 class="display-4">Ласкаво просимо, @(!string.IsNullOrEmpty(username) ? username : "гість")!</h1>
+    <p class="lead">Це головна сторінка StudyTracker</p>
+
+    @if (!string.IsNullOrEmpty(username))
+    {
+        <a class="btn btn-primary" href="/Tracker/Index">Перейти до трекера</a>
+    }
+    else
+    {
+        <a class="btn btn-success" href="/Account/Login">Увійти</a>
+        <a class="btn btn-outline-secondary" href="/Account/Register">Зареєструватися</a>
+    }
+</div> *@
+
+@* @{
+    ViewData["Title"] = "Головна";
+    bool isAuth = (ViewBag.IsAuth as bool?) ?? false;
+    string username = ViewBag.Username as string ?? "Користувач";
+    string email = ViewBag.Email as string ?? "";
+}
+
+<style>
+    .hero { padding: 64px 0; text-align: center; }
+    .hero h1 { font-weight: 800; letter-spacing: .5px; }
+    .info-green {
+        background: #E8F6EA; border-left: 6px solid #044D29;
+        border-radius: 10px; padding: 16px 18px; margin: 24px 0;
+    }
+    .profile-card { border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+    .quick-links .btn { border-radius: 10px; }
+    .badge-soft { background: #f1f5f9; color: #334155; }
+</style>
+
+@if (!isAuth)
+{
+    <!-- Гість -->
+    <div class="container hero">
+        <h1 class="display-4 mb-3">Ласкаво просимо до <strong>StudyTracker</strong>!</h1>
+        <p class="lead text-muted mb-4">
+            Плануй навчання, тримай дедлайни під контролем і відслідковуй прогрес — усе в одному місці.
+        </p>
+        <div class="d-flex justify-content-center gap-2 mb-4">
+            <a class="btn btn-success px-4" style="background:#044D29;border-color:#044D29" href="/Account/Login">Увійти</a>
+            <a class="btn btn-outline-secondary px-4" href="/Account/Register">Зареєструватися</a>
+        </div>
+
+        <div class="info-green mx-auto" style="max-width:900px">
+            <h5 class="mb-2" style="color:#044D29">Що це за сайт?</h5>
+            <p class="mb-0">
+                StudyTracker допомагає організувати навчальні події (“Екзамен”, “Практична робота”, “Дедлайн”), 
+                додавати нотатки та відмічати виконання. Зручний календар, простий інтерфейс і фокус на результат.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-3">
+            <div class="col-md-4">
+                <div class="p-4 h-100 bg-white border rounded-3">
+                    <h5>Події та нотатки</h5>
+                    <p class="text-muted mb-0">Створюй події з типами, датами й нотатками — нічого не загубиться.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 h-100 bg-white border rounded-3">
+                    <h5>Трекер виконання</h5>
+                    <p class="text-muted mb-0">Позначай виконано/не виконано та відслідковуй прогрес.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 h-100 bg-white border rounded-3">
+                    <h5>Календар</h5>
+                    <p class="text-muted mb-0">Переглядай усі події у зручному календарі.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Авторизований -->
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="p-4 bg-white border profile-card">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center"
+                             style="width:64px;height:64px;background:#E8F6EA;color:#044D29;font-weight:700;">
+                            @username.Substring(0,1).ToUpper()
+                        </div>
+                        <div>
+                            <h5 class="mb-1">@username</h5>
+                            @if (!string.IsNullOrWhiteSpace(email))
+                            {
+                                <div class="text-muted small">@email</div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="info-green mt-3">
+                        <strong style="color:#044D29">Про StudyTracker:</strong>
+                        <div class="small mt-1">
+                            Плануй навчання, відстежуй дедлайни й прогрес. Події автоматично відображаються у календарі, 
+                            а статус виконання допомагає тримати фокус.
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <span class="badge badge-soft">безкоштовно</span>
+                        <span class="badge badge-soft">легкий старт</span>
+                        <span class="badge badge-soft">навчання у фокусі</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="p-4 bg-white border rounded-3">
+                    <h4 class="mb-3">Швидкі дії</h4>
+                    <div class="quick-links d-flex flex-wrap gap-2">
+                        <a class="btn btn-success" style="background:#044D29;border-color:#044D29" href="/Event/Create">+ Нова подія</a>
+                        <a class="btn btn-outline-success" href="/Event/Index">Мої події</a>
+                        <a class="btn btn-outline-success" href="/Tracker/Index">Трекер</a>
+                        <a class="btn btn-outline-success" href="/Event/Calendar">Календар</a>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <h5 class="mb-2">Підказка дня</h5>
+                    <div class="info-green">
+                        Розбивай великі завдання на маленькі події — так легше просуватись і відмічати прогрес.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+} *@
+
+
+@{
+    ViewData["Title"] = "Головна";
+    bool isAuth = (ViewBag.IsAuth as bool?) ?? false;
+    string username = ViewBag.Username as string ?? "Користувач";
+    string email = ViewBag.Email as string ?? "";
+
+    var initial = string.IsNullOrWhiteSpace(username) ? "U" : username.Trim()[0].ToString().ToUpper();
+
+    int total = ViewBag.StatsTotal is int t ? t : 0;
+    int done  = ViewBag.StatsDone  is int d ? d : 0;
+    int next7 = ViewBag.StatsNext7 is int n ? n : 0;
+    int percent = total == 0 ? 0 : (int)Math.Round(done * 100.0 / total);
+
+    var upcoming = ViewBag.Upcoming as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+}
+
+<style>
+    .hero { padding: 64px 0; text-align: center; }
+    .hero h1 { font-weight: 800; letter-spacing: .5px; }
+    .info-green {
+        background: #E8F6EA; border-left: 6px solid #044D29;
+        border-radius: 10px; padding: 16px 18px; margin: 24px 0;
+    }
+    .profile-card { border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+    .quick-links .btn { border-radius: 10px; }
+    .badge-soft { background: #f1f5f9; color: #334155; }
+</style>
+
+@if (!isAuth)
+{
+    <!-- Гість -->
+    <div class="container hero">
+        <h1 class="display-4 mb-3">Ласкаво просимо до <strong>StudyTracker</strong>!</h1>
+        <p class="lead text-muted mb-4">
+            Плануй навчання, тримай дедлайни під контролем і відстежуй прогрес — усе в одному місці.
+        </p>
+        <div class="d-flex justify-content-center gap-2 mb-4">
+            <a class="btn btn-success px-4" style="background:#044D29;border-color:#044D29" href="/Account/Login">Увійти</a>
+            <a class="btn btn-outline-secondary px-4" href="/Account/Register">Зареєструватися</a>
+        </div>
+
+        <div class="info-green mx-auto" style="max-width:900px">
+            <h5 class="mb-2" style="color:#044D29">Що це за сайт?</h5>
+            <p class="mb-0">
+                StudyTracker допомагає організувати навчальні події (“Екзамен”, “Практична робота”, “Дедлайн”), 
+                додавати нотатки та відмічати виконання. Зручний календар, простий інтерфейс і фокус на результат.
+            </p>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Авторизований -->
+    <div class="container py-5">
+        @if (TempData["NameOk"] is string ok && !string.IsNullOrEmpty(ok))
+        {
+            <div class="alert alert-success">@ok</div>
+        }
+        @if (TempData["NameError"] is string err && !string.IsNullOrEmpty(err))
+        {
+            <div class="alert alert-danger">@err</div>
+        }
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="p-4 bg-white border profile-card">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center"
+                             style="width:64px;height:64px;background:#E8F6EA;color:#044D29;font-weight:700;">
+                            @initial
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <h5 class="mb-1">@username</h5>
+                                <!-- Кнопка редагування імені -->
+                                <button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#editNameModal" title="Змінити ім'я">
+                                    <i class="bi bi-pencil"></i> Змінити
+                                </button>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(email))
+                            {
+                                <div class="text-muted small">@email</div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="info-green mt-3">
+                        <strong style="color:#044D29">Про StudyTracker:</strong>
+                        <div class="small mt-1">
+                            Плануй навчання, відстежуй дедлайни й прогрес. Події автоматично відображаються у календарі, 
+                            а статус виконання допомагає тримати фокус.
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <span class="badge badge-soft">безкоштовно</span>
+                        <span class="badge badge-soft">легкий старт</span>
+                        <span class="badge badge-soft">навчання у фокусі</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="p-4 bg-white border rounded-3 mb-4">
+                    <h4 class="mb-3">Швидкі дії</h4>
+                    <div class="quick-links d-flex flex-wrap gap-2">
+                        <a class="btn btn-success" style="background:#044D29;border-color:#044D29" href="/Event/Create">+ Нова подія</a>
+                        <a class="btn btn-outline-success" href="/Event/Index">Мої події</a>
+                        <a class="btn btn-outline-success" href="/Tracker/Index">Трекер</a>
+                        <a class="btn btn-outline-success" href="/Event/Calendar">Календар</a>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white border rounded-3 mb-4">
+                    <h5 class="mb-3">Статистика</h5>
+                    <div class="mb-2">Виконано: <strong>@done</strong> із <strong>@total</strong> (@percent%)</div>
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: @percent%"></div>
+                    </div>
+                    <div class="text-muted small mt-2">Події на 7 днів: <strong>@next7</strong></div>
+                </div>
+
+                <div class="p-4 bg-white border rounded-3">
+                    <h5 class="mb-3">Найближчі події</h5>
+                    @if (!upcoming.Any())
+                    {
+                        <div class="text-muted">Поки що немає майбутніх подій. Створіть першу!</div>
+                    }
+                    else
+                    {
+                        <ul class="list-group">
+                        @foreach (var e in upcoming)
+                        {
+                            var dateStr = ((DateTime)e.EventDate).ToString("dd.MM.yyyy");
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>@e.Title</strong>
+                                    <span class="badge bg-light text-dark ms-2">@e.Type</span>
+                                </div>
+                                <div class="text-muted">@dateStr</div>
+                            </li>
+                        }
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно зміни імені -->
+    <div class="modal fade" id="editNameModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form asp-action="UpdateName" asp-controller="Home" method="post">
+            @Html.AntiForgeryToken()
+            <div class="modal-header">
+              <h5 class="modal-title">Змінити ім'я</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <label class="form-label">Нове ім'я</label>
+              <input name="newName" class="form-control" maxlength="60" required />
+              <div class="form-text">Мінімум 2 символи.</div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Скасувати</button>
+              <button type="submit" class="btn btn-success" style="background:#044D29;border-color:#044D29">Зберегти</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+}

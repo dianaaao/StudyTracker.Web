@@ -1,0 +1,138 @@
+@model List<StudyTracker.Web.Models.Habit>
+
+@{
+    ViewData["Title"] = "Трекер звичок";
+}
+
+<div class="container my-5" style="max-width: 90%;">
+    <h2 class="text-center mb-4" style="font-family: 'Inter', sans-serif; font-weight: 700; color: #044D29;">
+        Мій трекер
+    </h2>
+
+    <div class="text-end mb-3">
+        <a class="btn btn-success"
+        asp-action="Create"
+        style="background-color: #98e79d; border-color: #98e79d;
+                color: #044D29; border-radius: 10px;">
+            + Додати звичку
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0" style="background-color: #f5fffa; border-radius: 20px;">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-bordered text-center m-0" style="border-radius: 10px; overflow: hidden;">
+                    <thead style="background-color: #c5f6c7;">
+                        <tr>
+                            <th style="width: 15%; color: #044D29;">Звичка</th>
+                            <th>Пн</th>
+                            <th>Вт</th>
+                            <th>Ср</th>
+                            <th>Чт</th>
+                            <th>Пт</th>
+                            <th>Сб</th>
+                            <th>Нд</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var habit in Model)
+                        {
+                            <tr>
+                                <td style="color: #044D29;">@habit.Name</td>
+
+                                <td>
+                                    <form asp-action="Toggle" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@habit.Id" />
+                                        <input type="hidden" name="day" value="Mon" />
+                                        <button type="submit"
+                                                style="border:none;background:none;color:@(habit.Monday ? "#168aad" : "#d9534f");">
+                                            @(habit.Monday ? "✔" : "✘")
+                                        </button>
+                                    </form>
+                                </td>
+
+                                <td>
+                                    <form asp-action="Toggle" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@habit.Id" />
+                                        <input type="hidden" name="day" value="Tue" />
+                                        <button type="submit"
+                                                style="border:none;background:none;color:@(habit.Tuesday ? "#168aad" : "#d9534f");">
+                                            @(habit.Tuesday ? "✔" : "✘")
+                                        </button>
+                                    </form>
+                                </td>
+
+                                <!-- Повторити для всіх днів -->
+                                <td>
+                                    <form asp-action="Toggle" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@habit.Id" />
+                                        <input type="hidden" name="day" value="Wed" />
+                                        <button type="submit"
+                                                style="border:none;background:none;color:@(habit.Wednesday ? "#168aad" : "#d9534f");">
+                                            @(habit.Wednesday ? "✔" : "✘")
+                                        </button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form asp-action="Toggle" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@habit.Id" />
+                                        <input type="hidden" name="day" value="Thu" />
+                                        <button type="submit"
+                                                style="border:none;background:none;color:@(habit.Thursday ? "#168aad" : "#d9534f");">
+                                            @(habit.Thursday ? "✔" : "✘")
+                                        </button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form asp-action="Toggle" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@habit.Id" />
+                                        <input type="hidden" name="day" value="Fri" />
+                                        <button type="submit"
+                                                style="border:none;background:none;color:@(habit.Friday ? "#168aad" : "#d9534f");">
+                                            @(habit.Friday ? "✔" : "✘")
+                                        </button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form asp-action="Toggle" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@habit.Id" />
+                                        <input type="hidden" name="day" value="Sat" />
+                                        <button type="submit"
+                                                style="border:none;background:none;color:@(habit.Saturday ? "#168aad" : "#d9534f");">
+                                            @(habit.Saturday ? "✔" : "✘")
+                                        </button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form asp-action="Toggle" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@habit.Id" />
+                                        <input type="hidden" name="day" value="Sun" />
+                                        <button type="submit"
+                                                style="border:none;background:none;color:@(habit.Sunday ? "#168aad" : "#d9534f");">
+                                            @(habit.Sunday ? "✔" : "✘")
+                                        </button>
+                                    </form>
+                                </td>
+
+                                <!-- Кнопка видалення -->
+                                <td>
+                                    <form asp-action="Delete" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@habit.Id" />
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                style="background-color: #fa8072; border-color: #fa8072;
+                                                    color: #ffffff; border-radius: 10px;">
+                                            🗑️ Видалити
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

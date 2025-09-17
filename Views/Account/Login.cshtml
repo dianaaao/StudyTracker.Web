@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Вхід";
+}
+
+<h2>Вхід</h2>
+
+<form method="post" asp-controller="Account" asp-action="Login">
+    <div class="mb-3">
+        <input type="email" name="email" placeholder="Email" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <input type="password" name="password" placeholder="Пароль" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Увійти</button>
+</form>
+@* <form method="post">
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="password" name="password" placeholder="Пароль" required />
+    <button type="submit">Увійти</button>
+</form> *@
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger mt-3">@ViewBag.Error</div>
+}
